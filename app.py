@@ -4,7 +4,7 @@ st.set_page_config(page_title="DoctorTalk", page_icon="🩺")
 
 # --- LOGO ---
 try:
-    st.image("logo.png", width=150)
+    st.image("doctortalk.jpg", width=150)
 except:
     st.write("🩺")
 

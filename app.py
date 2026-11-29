@@ -24,4 +24,29 @@ def save_doctors(doctors):
     r = requests.get(url, headers=headers)
     sha = r.json()["sha"]
     content = base64.b64encode(json.dumps(doctors, indent=2).encode()).decode()
-    data = {"message": "Update doctors", "content
+    data = {"message": "Update doctors", "content": content, "sha": sha}
+    requests.put(url, headers=headers, json=data)
+
+doctors = load_doctors()
+
+tab1, tab2 = st.tabs(["👀 Doctors Dekho", "➕ Doctor Add Karo"])
+
+with tab1:
+    if not doctors:
+        st.info("Abhi koi doctor nahi hai. Add karo!")
+    for d in doctors:
+        st.success(f"**{d['name']}** - {d['speciality']} | {d['city']} | 📞 {d['phone']}")
+
+with tab2:
+    name = st.text_input("Doctor ka Naam")
+    speciality = st.text_input("Speciality (Jaise: Heart, Skin)")
+    city = st.text_input("City")
+    phone = st.text_input("Phone Number")
+    if st.button("Save Karo"):
+        if name and phone:
+            doctors.append({"name": name, "speciality": speciality, "city": city, "phone": phone})
+            save_doctors(doctors)
+            st.success("Ho gaya Save! ✅")
+            st.rerun()
+        else:
+            st.error("Naam aur Phone zaroori hai!")
